@@ -1,14 +1,24 @@
 {
-  "name": "fb-tts-bot-pc",
+  "name": "fb-call-tts-bot",
   "version": "1.0.0",
+  "description": "Facebook Messenger Group Call TTS Bot",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
-    "express": "^4.18.2",
-    "socket.io": "^4.7.2",
     "@dongdev/fca-unofficial": "^4.0.3",
     "edge-tts-universal": "^1.4.0",
+    "express": "^4.18.2",
     "fs-extra": "^11.1.1",
-    "play-sound": "^1.1.6"
-  }
+    "play-sound": "^1.1.6",
+    "socket.io": "^4.7.2",
+    "tough-cookie": "^5.1.0"
+  },
+  "author": "",
+  "license": "ISC"
 }
