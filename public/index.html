@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>FB TTS Bot</title>
+<style>body{background:#0f172a;color:#eee;font-family:sans-serif;padding:20px}input,select,textarea,button{width:100%;padding:10px;margin:5px 0;background:#1e293b;color:#eee;border:1px solid #334155;border-radius:6px}button{background:#2563eb;cursor:pointer}#log{background:#000;height:200px;overflow:auto;padding:10px;font-family:monospace;font-size:12px;margin-top:10px}</style></head>
+<body>
+<h2>🤖 FB TTS Bot (PC)</h2>
+<label>AppState (JSON):</label><textarea id="appState" rows="4"></textarea>
+<label>फाइल पाथ:</label><input id="filePath" value="./scripts/sample.txt">
+<label>आवाज़:</label><select id="gender"><option value="male">👦 Boy</option><option value="female">👧 Girl</option></select>
+<label><input type="checkbox" id="loop" checked style="width:auto"> Loop</label>
+<button onclick="login()">1️⃣ लॉगिन</button>
+<button onclick="start()">2️⃣ शुरू करें</button>
+<button onclick="stop()">⏹️ रोकें</button>
+<div id="log"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();socket.on('log',m=>{const l=document.getElementById('log');l.innerHTML+=`[${new Date().toLocaleTimeString()}] ${m}<br>`;l.scrollTop=l.scrollHeight;});
+async function login(){const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({appState:document.getElementById('appState').value})});const d=await r.json();alert(d.success?'लॉगिन ✅ UID: '+d.uid:'❌ '+d.error);}
+async function start(){const r=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filePath:document.getElementById('filePath').value,gender:document.getElementById('gender').value,loop:document.getElementById('loop').checked})});const d=await r.json();if(!r.ok)alert(d.error);}
+async function stop(){await fetch('/stop',{method:'POST'});}
+</script></body></html>
