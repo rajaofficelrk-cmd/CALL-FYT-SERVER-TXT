@@ -1,0 +1,14 @@
+{
+  "name": "fb-tts-bot-pc",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "@dongdev/fca-unofficial": "^4.0.3",
+    "edge-tts-universal": "^1.4.0",
+    "fs-extra": "^11.1.1",
+    "play-sound": "^1.1.6"
+  }
+}
